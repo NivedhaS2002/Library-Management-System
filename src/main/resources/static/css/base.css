@@ -1,0 +1,36 @@
+/* ===============================
+   BASE RESET
+================================ */
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg-main: #f4f6fb;
+  --bg-card: #ffffff;
+  --text-main: #111827;
+}
+
+body.dark {
+  --bg-main: #0b1220;
+  --bg-card: #111827;
+  --text-main: #e5e7eb;
+}
+
+
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: "Segoe UI", Arial, sans-serif;
+  min-height: 100%;
+  /* 🌗 Theme-aware */
+ background: #0b1220;
+  color: var(--text-main);
+
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}

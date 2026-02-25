@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/cart.css}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="nav-left">
+        <span class="logo">📚 Library Management App</span>
+    </div>
+
+    <div class="nav-right">
+        <a href="/books" class="nav-link">Books</a>
+        <a href="/wishlist" class="nav-link">Wishlist</a>
+
+        <a href="/cart" class="nav-cart active">
+            🛒 Cart
+            <span class="cart-badge" th:text="${cartCount}">0</span>
+        </a>
+
+        <span class="nav-divider"></span>
+        <span class="user-email" th:text="${userEmail}">
+            user@email.com
+        </span>
+    </div>
+</nav>
+
+<!-- ================= HEADER ================= -->
+<div class="cart-header">
+    <h2>🛒 My Cart</h2>
+</div>
+
+<!-- ================= EMPTY CART ================= -->
+<div class="empty-cart"
+     th:if="${cartItems == null or cartItems.isEmpty()}">
+
+    <p>Your cart is empty 🛍️</p>
+
+    <a href="/books" class="empty-cart-btn">
+        📚 Browse Books
+    </a>
+</div>
+
+
+<!-- ================= CART CONTENT ================= -->
+<div class="cart-wrapper"
+     th:if="${cartItems != null and !cartItems.isEmpty()}">
+
+    <div class="cart-page">
+
+        <!-- LEFT : CART ITEMS -->
+        <div class="cart-items">
+
+            <div class="cart-item" th:each="item : ${cartItems}">
+
+                <img th:src="${item.book.imageUrl}"
+                     alt="Book Cover">
+
+                <div class="item-details">
+
+                    <h3 th:text="${item.book.title}">Book Title</h3>
+                    <p th:text="${item.book.author}">Author</p>
+					 <span class="tag"
+                          th:text="${item.book.genre}">
+                        Genre
+                    </span>
+
+                    <!-- ✅ REMOVE (CORRECT WAY) -->
+                    <a class="remove-btn"
+                       th:href="@{/cart/remove/{id}(id=${item.id})}">
+                        🗑 Remove
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT : ORDER SUMMARY -->
+        <div class="order-summary">
+
+            <h3>Order Summary</h3>
+
+            <div class="summary-row">
+                <span>Items</span>
+                <span th:text="${cartCount}">0</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Access</span>
+                <span>Instant</span>
+            </div>
+
+            <hr>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <span>FREE</span>
+            </div>
+
+            <a href="/checkout" class="checkout-btn">
+                Proceed to Checkout →
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    © 2026 Library App
+</footer>
+
+</body>
+</html>

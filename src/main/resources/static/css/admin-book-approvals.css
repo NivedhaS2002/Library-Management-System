@@ -1,0 +1,26 @@
+body.admin-book-approvals {
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.admin-sidebar {
+  background: #020617;
+}
+
+.admin-header {
+  background: #020617;
+}
+
+.modern-table {
+  background: #111827;
+  border-radius: 14px;
+}
+
+.modern-table th {
+  background: #020617;
+  color: #c7d2fe;
+}
+
+.modern-table td {
+  color: #e5e7eb;
+}

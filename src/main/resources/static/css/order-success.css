@@ -1,0 +1,55 @@
+/* ===============================
+   ORDER SUCCESS PAGE
+================================ */
+body {
+    background: radial-gradient(circle at top, #020617, #020617);
+    color: #e5e7eb;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.success-box {
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 40px;
+    text-align: center;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+}
+
+.success-box h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #22c55e;
+}
+
+.success-box p {
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.success-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.success-box li {
+    margin: 6px 0;
+}
+
+.success-actions {
+    margin-top: 25px;
+}
+
+.success-actions a {
+    margin: 0 10px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.success-actions a:hover {
+    opacity: 0.9;
+}

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Success</title>
+
+<style>
+/* ===============================
+   GLOBAL
+================================ */
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1e293b, #020617);
+    background-size: 200% 200%;
+    animation: bgMove 10s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Inter", sans-serif;
+    color: #e5e7eb;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===============================
+   CARD
+================================ */
+.success-card {
+    background: rgba(2, 6, 23, 0.95);
+    padding: 50px 60px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+    animation: cardFloat 1s ease-out forwards;
+}
+
+@keyframes cardFloat {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===============================
+   CHECK ICON
+================================ */
+.check-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #22c55e, #4ade80);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 0 rgba(34,197,94,0.6);
+    animation: checkPop 0.6s ease-out 0.3s forwards,
+               glow 1.5s ease-in-out infinite alternate;
+}
+
+.check-icon span {
+    font-size: 40px;
+    color: white;
+}
+
+@keyframes checkPop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px rgba(34,197,94,0.5); }
+    to { box-shadow: 0 0 25px rgba(34,197,94,0.9); }
+}
+
+/* ===============================
+   TEXT
+================================ */
+h2 {
+    margin: 16px 0 8px;
+    font-size: 26px;
+}
+
+p {
+    color: #9ca3af;
+    margin-bottom: 30px;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.actions a {
+    position: relative;
+    overflow: hidden;
+    padding: 14px 26px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    font-weight: 500;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.actions a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.actions a:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(79,70,229,0.5);
+}
+
+.actions a:hover::after {
+    opacity: 1;
+}
+
+/* Small bounce on click */
+.actions a:active {
+    transform: scale(0.95);
+}
+/* ===============================
+   CONFETTI
+================================ */
+.confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 14px;
+    opacity: 0.9;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="success-card">
+    <div class="check-icon">
+        <span>✓</span>
+    </div>
+
+    <h2>Order Placed Successfully!</h2>
+    <p>Your books are now available in your library.</p>
+
+    <div class="actions">
+        <a href="/books">📚 Browse More</a>
+        <a href="/orders">📦 My Orders</a>
+    </div>
+</div>
+<div class="confetti-container"></div>
+<script>
+const colors = ["#22c55e", "#4ade80", "#6366f1", "#a78bfa", "#facc15"];
+
+const confettiContainer = document.querySelector(".confetti-container");
+
+for (let i = 0; i < 120; i++) {
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    confetti.style.animationDelay = Math.random() * 0.5 + "s";
+
+    confettiContainer.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 5000);
+}
+</script>
+
+</body>
+</html>

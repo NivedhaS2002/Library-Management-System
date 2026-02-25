@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/header :: header}"></head>
+<link rel="stylesheet" th:href="@{/css/base.css}">
+<link rel="stylesheet" th:href="@{/css/books.css}">
+
+<body class="dark">
+
+
+<!-- ================= NAVBAR ================= -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="page-wrapper">
+<div class="glass-card">
+
+<!-- ================= FLASH MESSAGES ================= -->
+<div th:if="${success}" class="alert success" th:text="${success}"></div>
+<div th:if="${error}" class="alert error" th:text="${error}"></div>
+<div th:if="${info}" class="alert info" th:text="${info}"></div>
+
+<!-- ================= AUTHOR ONLY : ADD / EDIT ================= -->
+<div sec:authorize="hasRole('AUTHOR') and !hasRole('ADMIN')">
+
+<h3 class="section-title"
+    th:text="${bookForm.bookId == null ? 'Add Book' : 'Edit Book'}"></h3>
+
+<form th:action="@{/books/save}"
+      th:object="${bookForm}"
+      method="post"
+      enctype="multipart/form-data"
+      class="form-card">
+
+<input type="hidden" th:field="*{bookId}"/>
+
+<div class="grid-4">
+    <input type="text" th:field="*{title}" placeholder="📘 Title" required>
+    <input type="text" th:field="*{author}" placeholder="✍ Author" required>
+    <input type="number" th:field="*{publicationYear}" placeholder="📅 Year" required>
+    <input type="text" th:field="*{genre}" placeholder="🏷 Genre" required>
+</div>
+
+<div class="image-upload-inline">
+    <label class="upload-btn small">
+        Choose Image
+        <input type="file" name="bookImage" accept="image/*" hidden>
+    </label>
+</div>
+<!-- ===== STEP 3 : PDF UPLOAD (AUTHOR ONLY) ===== -->
+
+<div class="image-upload-inline">
+    <label class="upload-btn small">
+        Full Ebook PDF
+        <input type="file" name="fullPdf" accept="application/pdf" hidden>
+    </label>
+</div>
+
+<div class="actions">
+    <button type="submit" class="btn gradient">
+        <span th:text="${bookForm.bookId == null ? 'Add Book' : 'Update Book'}"></span>
+    </button>
+    <a th:if="${bookForm.bookId != null}" th:href="@{/books}" class="btn ghost">Cancel</a>
+</div>
+
+</form>
+
+<hr>
+
+<!-- ================= AUTHOR : UPLOAD EXCEL ================= -->
+<h3 class="section-title">Upload Books</h3>
+
+<form th:action="@{/books/upload-excel}"
+      method="post"
+      enctype="multipart/form-data"
+      class="form-card upload-box">
+
+<input type="file" name="file" accept=".xlsx" required>
+<button class="upload-btn">Upload Excel</button>
+
+</form>
+
+<hr>
+</div>
+
+<!-- ================= FILTER (ALL) ================= -->
+<h3 class="section-title">Filter Books</h3>
+
+<form th:action="@{/books}" method="get" class="form-card">
+<div class="grid-2">
+    <input type="text" name="author" placeholder="Filter by Author"
+           th:value="${param.author}">
+    <input type="text" name="genre" placeholder="Filter by Genre"
+           th:value="${param.genre}">
+</div>
+
+<div class="actions">
+    <button class="btn btn-primary">Filter</button>
+    <a th:href="@{/books/download-pdf(author=${param.author},genre=${param.genre})}"
+       class="btn btn-accent">Download PDF</a>
+    <a th:href="@{/books}" class="btn btn-ghost">Clear</a>
+</div>
+</form>
+
+<hr>
+
+<!-- ================= USER QUICK LINKS ================= -->
+<div sec:authorize="hasRole('USER')" class="book-page-actions">
+    <a th:href="@{/wishlist}" class="page-btn wishlist">❤️ My Wishlist</a>
+    <a th:href="@{/cart}" class="page-btn cart">🛒 My Cart</a>
+    <a th:href="@{/orders}" class="page-btn orders">📦 My Orders</a>
+</div>
+
+<!-- ================= GUEST + USER CARD VIEW ================= -->
+<div sec:authorize="!hasRole('ADMIN') and !hasRole('AUTHOR')">
+
+<div class="book-grid">
+
+<div class="book-card" th:each="book : ${books}">
+
+<div class="book-cover-wrapper">
+    <img th:src="${book.imageUrl != null ? book.imageUrl : '/images/default-book.png'}">
+</div>
+
+<div class="book-info">
+    <h3 th:text="${book.title}"></h3>
+    <p th:text="${book.author}"></p>
+    <span th:text="${book.genre}"></span>
+</div>
+
+<div class="book-overlay">
+
+    <!-- ICON COLUMN -->
+    <div class="icon-group">
+
+        <a th:href="@{/books/{id}(id=${book.bookId})}"
+           class="action-btn view">👁</a>
+
+        <!-- GUEST -->
+        <div sec:authorize="isAnonymous()">
+            <a th:href="@{/login}" class="action-btn wish">❤️</a>
+            <a th:href="@{/login}" class="action-btn cart">🛒</a>
+        </div>
+
+        <!-- USER -->
+        <div sec:authorize="hasRole('USER')">
+            <form th:action="@{/wishlist/add/{id}(id=${book.bookId})}" method="post">
+                <button class="action-btn wish">❤️</button>
+            </form>
+            <form th:action="@{/cart/add/{id}(id=${book.bookId})}" method="post">
+                <button class="action-btn cart">🛒</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- CENTER PREVIEW BUTTON -->
+    <a th:href="@{/books/{id}/preview(id=${book.bookId})}"
+       target="_blank"
+       class="btn preview-btn">
+       👀 Preview
+    </a>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- ================= ADMIN + AUTHOR TABLE ================= -->
+<div sec:authorize="hasRole('ADMIN') or hasRole('AUTHOR')">
+
+<div class="table-header">
+<h3 class="section-title">Books Catalog</h3>
+<a th:href="@{/books/download-all-pdf}" class="btn gradient">Download All (PDF)</a>
+</div>
+
+<table class="modern-table">
+<thead>
+<tr>
+<th>Cover</th>
+<th>Title</th>
+<th>Author</th>
+<th>Genre</th>
+<th>View</th>
+<th>Edit</th>
+<th>Delete</th>
+<th>PDF</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:each="book : ${books}">
+
+<td>
+<img th:src="${book.imageUrl != null ? book.imageUrl : '/images/default-book.png'}"
+     width="50" height="70">
+</td>
+
+<td th:text="${book.title}"></td>
+<td th:text="${book.author}"></td>
+<td><span class="badge" th:text="${book.genre}"></span></td>
+
+<td>
+<a th:href="@{/books/{id}(id=${book.bookId})}" class="btn small">View</a>
+</td>
+
+<!-- AUTHOR EDIT OWN -->
+<td>
+<a sec:authorize="hasRole('AUTHOR')"
+   th:if="${book.createdBy != null and book.createdBy.email == currentUser}"
+   th:href="@{/books/edit/{id}(id=${book.bookId})}"
+   class="btn small">Edit</a>
+<span sec:authorize="!hasRole('AUTHOR')">—</span>
+</td>
+
+<!-- DELETE -->
+<td>
+<form sec:authorize="hasRole('ADMIN')"
+      th:action="@{/books/delete/{id}(id=${book.bookId})}"
+      method="post">
+<button class="btn danger">Delete</button>
+</form>
+
+<form sec:authorize="hasRole('AUTHOR')"
+      th:if="${book.createdBy != null and book.createdBy.email == currentUser}"
+      th:action="@{/books/delete/{id}(id=${book.bookId})}"
+      method="post">
+<button class="btn danger">Delete</button>
+</form>
+</td>
+
+<td>
+	<a th:href="@{/books/{id}/preview(id=${book.bookId})}"
+	   target="_blank"
+	   class="btn">
+	   👀 Preview (Sample)
+	</a>
+
+</td>
+
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- ================= PAGINATION ================= -->
+<div class="pagination-container" th:if="${totalPages > 1}">
+<ul class="pagination">
+
+<li th:classappend="${currentPage == 0} ? 'disabled'">
+<a th:href="@{/books(page=${currentPage - 1})}">Prev</a>
+</li>
+
+<li th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+    th:classappend="${i == currentPage} ? 'active'">
+<a th:href="@{/books(page=${i})}" th:text="${i + 1}"></a>
+</li>
+
+<li th:classappend="${currentPage + 1 == totalPages} ? 'disabled'">
+<a th:href="@{/books(page=${currentPage + 1})}">Next</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/book.js}"></script>
+
+</body>
+</html>

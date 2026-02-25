@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order Success</title>
+	<link rel="stylesheet" href="/css/order-success.css">
+
+</head>
+<body>
+	<div class="success-page">
+	  <div class="success-card">
+
+	    <h1 class="success-title">🎉 Order Placed Successfully!</h1>
+	    <p class="success-text">Thank you for your purchase</p>
+
+	    <ul class="success-orders">
+	      <li th:each="order : ${orders}">
+	        Order #<span th:text="${order.id}"></span>
+	      </li>
+	    </ul>
+
+	    <div class="success-actions">
+	      <a href="/orders" class="success-btn">View All Orders</a>
+	      <a href="/books" class="success-btn secondary">Continue Browsing</a>
+	    </div>
+
+	  </div>
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+/* ================= NAVBAR ================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 28px;
+
+    background: linear-gradient(135deg, #020617, #1e293b);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* LEFT */
+.nav-left .nav-brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f8fafc;
+    text-decoration: none;
+    letter-spacing: 0.4px;
+}
+
+/* RIGHT */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* LINKS */
+.nav-link {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    padding: 8px 14px;
+    border-radius: 999px;
+
+    transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.15);
+    color: #ffffff;
+}
+
+/* LOGIN / SIGNUP */
+.nav-link.login {
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.nav-link.signup {
+    background: linear-gradient(90deg, #6366f1, #4f46e5);
+    color: #ffffff;
+}
+
+.nav-link.signup:hover {
+    box-shadow: 0 0 15px rgba(99,102,241,0.6);
+}
+
+/* ================= ACCOUNT MENU ================= */
+.account-menu {
+    position: relative;
+}
+
+/* ACCOUNT BUTTON */
+.account-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 6px 14px;
+
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+
+    cursor: pointer;
+    color: #f8fafc;
+
+    transition: background 0.25s ease;
+}
+
+.account-btn:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* AVATAR */
+.avatar {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #22d3ee);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 700;
+    color: #020617;
+}
+
+.avatar.large {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+}
+
+/* USERNAME */
+.account-username {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* CARET */
+.caret {
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+/* ================= DROPDOWN ================= */
+.account-dropdown {
+    position: absolute;
+    top: 110%;
+    right: 0;
+
+    width: 260px;
+
+    background: linear-gradient(135deg, #020617, #1e293b);
+    border-radius: 14px;
+
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+
+    padding: 14px;
+
+    display: none;
+}
+
+/* SHOW DROPDOWN (you probably already toggle via JS) */
+.account-menu:hover .account-dropdown {
+    display: block;
+}
+
+/* USER INFO */
+.dropdown-user {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.user-email {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+/* DIVIDER */
+.divider {
+    height: 1px;
+    background: rgba(255,255,255,0.12);
+    margin: 14px 0;
+}
+
+/* THEME TOGGLE */
+.theme-toggle {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.08);
+    border: none;
+
+    color: #f8fafc;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* LOGOUT */
+.dropdown-item.logout {
+    width: 100%;
+    padding: 10px;
+
+    background: linear-gradient(135deg, #7f1d1d, #991b1b);
+    color: #fff;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.dropdown-item.logout:hover {
+    box-shadow: 0 0 15px rgba(239,68,68,0.6);
+}

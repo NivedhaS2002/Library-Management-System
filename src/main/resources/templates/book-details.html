@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Details</title>
+	<link rel="stylesheet" th:href="@{/css/base.css}">
+	<link rel="stylesheet" th:href="@{/css/navbar.css}">
+	<link rel="stylesheet" th:href="@{/css/book-details.css}">
+	<link rel="stylesheet" th:href="@{/css/footer.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+
+    <a th:href="@{/books}" class="back-link">← Back to List</a>
+
+    <!-- ================= BOOK DETAILS ================= -->
+    <div class="book-details-card">
+
+        <!-- LEFT : COVER -->
+        <div class="book-cover-section">
+            <img th:src="${book.imageUrl != null ? book.imageUrl : '/images/default-book.png'}"
+                 alt="Book Cover"
+                 class="book-cover-large">
+        </div>
+
+        <!-- RIGHT : DETAILS -->
+        <div class="book-info-section">
+            <h2 th:text="${book.title}">Book Title</h2>
+
+            <p><strong>Author:</strong> <span th:text="${book.author}"></span></p>
+            <p><strong>Publication Year:</strong> <span th:text="${book.publicationYear}"></span></p>
+
+            <p>
+                <strong>Genre:</strong>
+                <span class="genre-badge" th:text="${book.genre}"></span>
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span th:text="${book.status}"></span>
+            </p>
+
+            <p>
+                <strong>Uploaded By:</strong>
+                <span th:text="${book.createdBy.email}"></span>
+            </p>
+
+			<a th:href="@{/books/{id}/preview(id=${book.bookId})}"
+			   target="_blank"
+			   class="btn">
+			   👀 Preview (Sample)
+			</a>
+			
+        </div>
+
+    </div>
+
+
+	<!-- ================= RECOMMENDED BOOKS ================= -->
+	<div class="recommend-section">
+
+	    <h3 class="recommend-title">🔥 Recommended Books</h3>
+
+	    <!-- WHEN BOOKS EXIST -->
+	    <div th:if="${recommendedBooks != null and !recommendedBooks.isEmpty()}">
+
+	        <div class="carousel">
+	            <button class="carousel-btn left" onclick="scrollLeft()">‹</button>
+
+	            <div class="carousel-track">
+	                <div class="recommend-card"
+	                     th:each="rec : ${recommendedBooks}">
+	                    <img th:src="${rec.imageUrl != null ? rec.imageUrl : '/images/default-book.png'}">
+	                    <div class="rec-info">
+	                        <h4 th:text="${rec.title}"></h4>
+	                        <span th:text="${rec.genre}"></span>
+	                        <a th:href="@{/books/{id}(id=${rec.bookId})}" class="view-btn">
+	                            View
+	                        </a>
+	                    </div>
+	                </div>
+	            </div>
+
+	            <button class="carousel-btn right" onclick="scrollRight()">›</button>
+	        </div>
+
+	    </div>
+
+	    <!-- EMPTY STATE -->
+	    <div th:if="${recommendedBooks == null or recommendedBooks.isEmpty()}"
+	         class="recommend-empty">
+
+	        <div class="empty-icon">📭</div>
+	        <h4>No recommendations yet</h4>
+
+	        <p>
+	            We couldn’t find books matching this
+	            <strong>genre</strong> or <strong>publication year</strong>.
+	        </p>
+
+	        <a th:href="@{/books}" class="explore-btn">
+	            Explore all books
+	        </a>
+	    </div>
+
+	</div>
+	
+
+</div>
+<script>
+function scrollLeft() {
+    document.querySelector('.carousel-track')
+        .scrollBy({ left: -300, behavior: 'smooth' });
+}
+
+function scrollRight() {
+    document.querySelector('.carousel-track')
+        .scrollBy({ left: 300, behavior: 'smooth' });
+}
+</script>
+
+
+</body>
+</html>

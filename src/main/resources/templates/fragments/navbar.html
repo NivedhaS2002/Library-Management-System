@@ -1,0 +1,61 @@
+<nav class="navbar"
+     th:fragment="navbar"
+     xmlns:th="http://www.thymeleaf.org"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <!-- LEFT -->
+    <div class="nav-left">
+        <a th:href="@{/books}" class="nav-brand">
+            Library Management App
+        </a>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="nav-right">
+
+        <!-- ================= GUEST ================= -->
+        <div sec:authorize="isAnonymous()">
+            <a th:href="@{/login}" class="nav-link">Login</a>
+            <a th:href="@{/register}" class="nav-link">Sign Up</a>
+
+            <!-- Guest sees buttons → redirected to login -->
+            <a th:href="@{/login}" class="nav-link">❤️ Wishlist</a>
+            <a th:href="@{/login}" class="nav-link">🛒 Cart</a>
+            <a th:href="@{/login}" class="nav-link">📦 Orders</a>
+        </div>
+
+        <!-- ================= AUTHENTICATED ================= -->
+        <div sec:authorize="isAuthenticated()" class="account-menu">
+
+            <button class="account-btn" type="button">
+                <span class="avatar">
+                    <!-- SAFE: only rendered when authenticated -->
+                    <span th:text="${#authentication.name.substring(0,1).toUpperCase()}"></span>
+                </span>
+
+                <span th:text="${#authentication.name}"></span>
+                <span class="caret">▾</span>
+            </button>
+
+            <div class="account-dropdown">
+
+                <!-- USER ONLY LINKS -->
+                <div sec:authorize="hasRole('USER')">
+                    <a th:href="@{/wishlist}" class="dropdown-item">❤️ Wishlist</a>
+                    <a th:href="@{/cart}" class="dropdown-item">🛒 Cart</a>
+                    <a th:href="@{/orders}" class="dropdown-item">📦 Orders</a>
+                    <div class="divider"></div>
+                </div>
+
+                <!-- LOGOUT -->
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="dropdown-item logout">
+                        🚪 Logout
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</nav>

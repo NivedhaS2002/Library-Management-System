@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Wishlist</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/wishlist.css}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-left">
+    <span class="logo">📚 Library Management App</span>
+  </div>
+
+  <div class="nav-right">
+    <a href="/books" class="nav-link">Books</a>
+
+    <a href="/wishlist" class="nav-link active-link">
+      💖 Wishlist
+    </a>
+
+    <a href="/cart" class="nav-cart">
+      🛒 Cart
+      <span class="cart-badge">3</span>
+    </a>
+
+    <span class="nav-divider"></span>
+    <span class="user-email">nivedhasekar3112@gmail.com</span>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="wishlist-page">
+
+  <!-- HEADER -->
+  <div class="wishlist-header">
+    <h2>💖 My Wishlist</h2>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div th:if="${wishlist == null or wishlist.isEmpty()}" class="wishlist-empty">
+    <p>Your wishlist is empty 😢</p>
+    <a href="/books" class="browse-btn">Browse Books</a>
+  </div>
+
+  <!-- LIST -->
+  <div class="wishlist-wrapper"
+       th:if="${wishlist != null and !wishlist.isEmpty()}">
+
+    <div class="wishlist-container">
+
+      <!-- ITEM -->
+      <div class="wishlist-card"
+           th:each="item : ${wishlist}">
+
+        <img class="wishlist-image"
+             th:src="${item.book.imageUrl != null ? item.book.imageUrl : '/images/default-book.png'}"
+             alt="Book">
+
+        <div class="wishlist-info">
+          <h3 th:text="${item.book.title}">Book Title</h3>
+          <p class="author" th:text="${item.book.author}">Author</p>
+          <span class="genre" th:text="${item.book.genre}">Genre</span>
+        </div>
+
+        <div class="wishlist-actions">
+          <form th:action="@{/wishlist/move-to-cart/{id}(id=${item.book.bookId})}"
+                method="post">
+            <button class="btn-primary">🛒 Move to Cart</button>
+          </form>
+
+          <form th:action="@{/wishlist/remove/{id}(id=${item.book.bookId})}"
+                method="post">
+            <button class="btn-danger">✖ Remove</button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+    © 2026 Library App
+</footer>
+
+</body>
+</html>

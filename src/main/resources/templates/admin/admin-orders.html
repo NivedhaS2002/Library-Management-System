@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Admin - Orders</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body class="admin-body">
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <h2 class="logo">Admin</h2>
+    <nav class="admin-nav">
+      <a href="/admin/users">👤 Users</a>
+      <a href="/admin/online-users">🟢 Online Users</a>
+      <a href="/admin/orders" class="active">📦 Orders</a>
+	  <a href="/admin/admin-book-approvals" class="active">📚 Book Approvals</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <h2>📦 Orders by User</h2>
+    </header>
+
+    <section class="admin-content">
+
+      <div th:each="entry : ${ordersByUser}" style="margin-bottom:40px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
+          <h3 th:text="${entry.key}"></h3>
+          <span th:text="'Total Orders: ' + ${entry.value.size()}"></span>
+        </div>
+
+        <div class="card" th:each="order : ${entry.value}" style="margin-bottom:14px;">
+          <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:12px;">
+            <span>Order #<b th:text="${order.id}"></b></span>
+            <span th:text="${#temporals.format(order.orderDate,'dd MMM yyyy')}"></span>
+            <span class="status-success" th:text="${order.status}"></span>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="tag"
+                  th:each="item : ${order.items}"
+                  th:text="${item.book.title}">
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+</div>
+</body>
+</html>

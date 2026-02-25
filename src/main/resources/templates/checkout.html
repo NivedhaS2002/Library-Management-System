@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+
+    <style>
+        body {
+            background: #0f172a;
+            color: #e5e7eb;
+            font-family: Inter, sans-serif;
+        }
+
+        .checkout-container {
+            max-width: 900px;
+            margin: 60px auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: #020617;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            margin-bottom: 16px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+        }
+
+        .total {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 16px;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .confirm-btn:hover {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+    <!-- LEFT -->
+    <div class="card">
+        <h2>🛒 Review Your Order</h2>
+
+        <div th:each="item : ${cartItems}" class="item">
+            <span th:text="${item.book.title}">Book Name</span>
+            <span>x<span th:text="${item.quantity}">1</span></span>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="card">
+        <h2>📦 Order Summary</h2>
+
+        <div class="summary-row">
+            <span>Total Items</span>
+            <span th:text="${cartItems.size()}">2</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Access</span>
+            <span>Instant</span>
+        </div>
+
+        <div class="summary-row total">
+            <span>Total</span>
+            <span>FREE</span>
+        </div>
+
+        <form action="/checkout/confirm" method="post">
+            <button class="confirm-btn">✅ Confirm Order</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

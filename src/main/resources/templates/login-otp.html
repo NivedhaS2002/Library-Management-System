@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header}">
+		<title>Login OTP</title>
+</head>
+	<link rel="stylesheet" th:href="@{/css/auth.css}">
+<body class="auth-page">
+
+<div class="login-container">
+    <div class="login-card">
+
+        <h2>Enter OTP</h2>
+		<div th:if="${info}" class="alert alert-info">
+		    <span th:text="${info}"></span>
+		</div>
+
+        <div th:if="${error}" class="alert alert-error">
+            Invalid or expired OTP
+        </div>
+
+        <form th:action="@{/login-otp}" method="post">
+            <input type="text"
+                   name="otp"
+                   placeholder="Enter OTP"
+                   required />
+
+            <button type="submit">Verify OTP</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

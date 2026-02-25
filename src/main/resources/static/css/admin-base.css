@@ -1,0 +1,71 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= BODY ================= */
+body.admin-body {
+  font-family: system-ui, sans-serif;
+}
+
+/* ================= LAYOUT ================= */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.admin-sidebar {
+  width: 220px;
+  padding: 24px;
+  flex-shrink: 0;
+}
+
+/* ================= MAIN ================= */
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= HEADER ================= */
+.admin-header {
+  height: 70px;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+}
+
+/* ================= CONTENT ================= */
+.admin-content {
+  padding: 30px;
+}
+/* ================= ADMIN LAYOUT ================= */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+/* ================= SIDEBAR ================= */
+.admin-sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #0f1228, #1b1f3a);
+ 
+  padding: 24px 16px;
+  flex-shrink: 0;
+}
+
+/* ================= MAIN ================= */
+.admin-main {
+  flex: 1;                 /* 🔥 THIS FIXES 70% OF THE ISSUE */
+  padding: 32px;
+  overflow-x: hidden;
+}
+
+/* ================= HEADER ================= */
+.admin-header {
+  margin-bottom: 24px;
+}

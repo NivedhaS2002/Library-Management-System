@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Admin - Users</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body class="admin-body">
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <h2 class="logo">Admin</h2>
+    <nav class="admin-nav">
+      <a href="/admin/users" th:classappend="${page=='users'}?'active':''">👤 Users</a>
+      <a href="/admin/online-users" th:classappend="${page=='online'}?'active':''">🟢 Online Users</a>
+      <a href="/admin/orders">📦 Orders</a>
+	  <a href="/admin/admin-book-approvals" class="active">📚 Book Approvals</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <h2 th:text="${page=='online'?'Online Users':'Registered Users'}"></h2>
+    </header>
+
+    <section class="admin-content">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px;">
+
+        <div class="card" th:if="${page=='users'}" th:each="user : ${users}">
+          <div style="display:flex; gap:16px;">
+            <div class="avatar"
+                 th:text="${user.name.substring(0,1).toUpperCase()}"></div>
+            <div>
+              <div th:text="${user.name}"></div>
+              <div style="color:var(--text-muted)" th:text="${user.email}"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" th:if="${page=='online'}" th:each="user : ${onlineUsers}">
+          <div style="display:flex; gap:16px;">
+            <div class="avatar"></div>
+            <div>
+              <div th:text="${user.name}"></div>
+              <div style="color:var(--text-muted)" th:text="${user.email}"></div>
+              <div class="status-success">Online</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>

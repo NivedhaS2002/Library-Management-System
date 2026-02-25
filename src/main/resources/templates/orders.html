@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Orders</title>
+    <link rel="stylesheet" href="/css/orders.css">
+</head>
+<body>
+
+<div class="orders-page">
+    <div class="orders-container">
+
+        <h2 class="orders-title">📦 My Orders</h2>
+
+		<div th:if="${orders != null and !orders.isEmpty()}" class="orders-list">
+
+		  <div th:each="order : ${orders}" class="order-card">
+
+		    <!-- Order Header -->
+		    <div class="order-header">
+		      <div>
+		        <h4>📦 Order #<span th:text="${order.id}"></span></h4>
+		        <span class="order-date"
+		              th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy')}">
+		        </span>
+		      </div>
+		    </div>
+
+		    <!-- Order Items -->
+		    <div class="order-items">
+		      <div th:each="item : ${order.items}" class="order-item-row">
+
+		        <div class="book-info">
+		          <strong th:text="${item.book.title}"></strong>
+		          <span class="qty">Qty: <span th:text="${item.quantity}"></span></span>
+		        </div>
+
+		        <div class="actions">
+		          <a th:href="@{/books/{id}/download-ebook(id=${item.book.bookId})}"
+		             class="download-btn">
+		            ⬇ Download Ebook
+		          </a>
+		        </div>
+
+		      </div>
+		    </div>
+
+		  </div>
+
+		</div>
+
+        <!-- EMPTY STATE -->
+        <div th:if="${orders == null or orders.isEmpty()}" class="empty-orders">
+            <p>No orders yet 📭</p>
+            <a href="/books" class="back-link">Browse books</a>
+        </div>
+
+        <a href="/books" class="back-link">← Back to Books</a>
+
+    </div>
+</div>
+
+</body>
+</html>

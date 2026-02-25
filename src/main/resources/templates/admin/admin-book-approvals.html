@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Admin - Book Approvals</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body class="admin-body">
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <h2 class="logo">Admin</h2>
+    <nav class="admin-nav">
+      <a href="/admin/users">👤 Users</a>
+      <a href="/admin/online-users">🟢 Online Users</a>
+	  <a href="/admin/orders">📦 Orders</a>
+	  <a href="/admin/admin-book-approvals" class="active">📚 Book Approvals</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <h2>📚 Pending Book Approvals</h2>
+    </header>
+
+    <section class="admin-content">
+
+      <div class="card" th:each="book : ${books}" style="margin-bottom:16px;">
+        <h3 th:text="${book.title}"></h3>
+        <p style="color:var(--text-muted)" th:text="${book.author}"></p>
+        <p>Created by <b th:text="${book.createdBy.name}"></b></p>
+
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <a th:href="@{/admin/approve/{id}(id=${book.bookId})}" class="btn success">
+            Approve
+          </a>
+          <a th:href="@{/admin/reject/{id}(id=${book.bookId})}" class="btn danger">
+            Reject
+          </a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+</div>
+</body>
+</html>
